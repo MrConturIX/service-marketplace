@@ -1,0 +1,23 @@
+# Зависимости
+node_modules/
+**/node_modules/
+
+# Сборки
+**/dist/
+**/.next/
+**/out/
+
+# Окружение и секреты
+.env
+.env.local
+**/.env
+**/.env.local
+
+# Prisma
+**/prisma/migrations/dev.db*
+
+# Логи и системное
+*.log
+.DS_Store
+coverage/
+*.tsbuildinfo

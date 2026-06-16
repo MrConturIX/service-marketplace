@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #5b21b6;
+  --brand-dark: #4c1d95;
+  --brand-light: #ede9fe;
+  --accent: #f59e0b;
+  --ink: #18151f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--ink);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Тонкая полоса-акцент для активных вкладок и фокуса */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white hover:bg-brand-dark focus-visible:ring-brand;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink hover:bg-brand-light focus-visible:ring-brand;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-ink hover:brightness-95 focus-visible:ring-accent;
+  }
+
+  .card {
+    @apply rounded-2xl border border-black/5 bg-white shadow-sm transition hover:shadow-md;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .input {
+    @apply w-full rounded-xl border border-black/10 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20;
+  }
+}
